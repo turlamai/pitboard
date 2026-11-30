@@ -1,0 +1,11 @@
+.git
+.github
+.env
+.env.*
+**/.env
+**/.env.*
+**/compiled
+**/.DS_Store
+**/*.log
+**/*~
+data
