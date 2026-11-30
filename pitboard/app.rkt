@@ -47,4 +47,6 @@
                  #:servlet-path "/"
                  #:servlet-regexp
                  #rx"^/($|journal(/.+)?|subscribe|pay/.+|confirm/.+|login|magic/.+|me|unsubscribe/.+|about|console|healthz)"
+                 ;; A server must also run in headless containers and SSH sessions.
+                 #:launch-browser? #f
                  #:banner? #f))

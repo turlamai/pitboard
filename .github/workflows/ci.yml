@@ -43,3 +43,27 @@ jobs:
         run: raco test -p pitboard
       - name: Compile the web app
         run: raco make pitboard/app.rkt
+
+  container-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build local container (no registry or deployment)
+        run: docker build --tag pitboard-ci .
+      - name: Start isolated container and verify HTTP routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name pitboard-ci -p 127.0.0.1:18090:8090 pitboard-ci
+          trap 'docker logs pitboard-ci; docker rm -f -v pitboard-ci' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:18090/healthz > "$RUNNER_TEMP/pitboard-health"; then
+              break
+            fi
+            sleep 1
+          done
+          test "$(cat "$RUNNER_TEMP/pitboard-health")" = ok
+          curl --fail --silent --show-error --max-time 10 http://127.0.0.1:18090/ > "$RUNNER_TEMP/pitboard-home"
+          grep -qi '<title>[^<]*PITBOARD' "$RUNNER_TEMP/pitboard-home"
+          docker exec pitboard-ci sh -c 'test -d /data && test ! -e /app/data && test ! -e /app/.git'

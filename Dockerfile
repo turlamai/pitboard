@@ -2,7 +2,7 @@
 # subscribe/pay flow, editorial console)
 FROM racket/racket:9.3
 
-RUN raco pkg install --auto --no-docs http-easy feed && \
+RUN raco pkg install --auto --no-docs http-easy server-sent-events feed && \
     raco pkg install --auto --no-docs https://github.com/turlamai/commerce.git
 
 WORKDIR /app
