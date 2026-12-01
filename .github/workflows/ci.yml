@@ -67,3 +67,22 @@ jobs:
           curl --fail --silent --show-error --max-time 10 http://127.0.0.1:18090/ > "$RUNNER_TEMP/pitboard-home"
           grep -qi '<title>[^<]*PITBOARD' "$RUNNER_TEMP/pitboard-home"
           docker exec pitboard-ci sh -c 'test -d /data && test ! -e /app/data && test ! -e /app/.git'
+      - name: Verify non-root runtime (uid 1000)
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name pitboard-nonroot --user 1000:1000 \
+            -e PLTUSERHOME=/tmp/pitboard-racket \
+            --tmpfs /data:uid=1000,gid=1000 \
+            -p 127.0.0.1:18091:8090 pitboard-ci
+          trap 'docker logs pitboard-nonroot; docker rm -f pitboard-nonroot' EXIT
+          for attempt in $(seq 1 90); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:18091/healthz > "$RUNNER_TEMP/pitboard-health-nonroot"; then
+              break
+            fi
+            sleep 1
+          done
+          test "$(cat "$RUNNER_TEMP/pitboard-health-nonroot")" = ok
+          curl --fail --silent --show-error --max-time 10 http://127.0.0.1:18091/ > "$RUNNER_TEMP/pitboard-home-nonroot"
+          grep -qi '<title>[^<]*PITBOARD' "$RUNNER_TEMP/pitboard-home-nonroot"
+          docker exec pitboard-nonroot sh -c 'touch /data/.write-test && rm /data/.write-test'
