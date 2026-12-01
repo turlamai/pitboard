@@ -86,3 +86,28 @@ jobs:
           curl --fail --silent --show-error --max-time 10 http://127.0.0.1:18091/ > "$RUNNER_TEMP/pitboard-home-nonroot"
           grep -qi '<title>[^<]*PITBOARD' "$RUNNER_TEMP/pitboard-home-nonroot"
           docker exec pitboard-nonroot sh -c 'touch /data/.write-test && rm /data/.write-test'
+
+  # Production images are CI-built bytes only: the deployment host never
+  # builds (its network cannot reach Docker Hub or ghcr directly; delivery
+  # goes through scripts/deploy-relay.sh on the operator machine).
+  image-publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: container-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (commit tag + rolling main tag)
+        run: |
+          docker build \
+            --tag "ghcr.io/${{ github.repository }}:${{ github.sha }}" \
+            --tag "ghcr.io/${{ github.repository }}:main" .
+      - name: Login to ghcr.io
+        run: echo "${{ github.token }}" | docker login ghcr.io --username "${{ github.actor }}" --password-stdin
+      - name: Push
+        run: |
+          docker push "ghcr.io/${{ github.repository }}:${{ github.sha }}"
+          docker push "ghcr.io/${{ github.repository }}:main"
