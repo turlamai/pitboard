@@ -15,7 +15,7 @@
 
 ## Commercial authorization decision
 
-Decision `2026-10-auth-1`: this remains a free content/community project. Do not add Permit commercial credentials, Commerce checkout, licensing accounts or a content paywall. Preserve source attribution, existing licenses and reader recovery/correction paths. Read the [portfolio authorization map](https://github.com/turlamai/turlamai.github.io/blob/master/PORTFOLIO.md#authorization-integration-map) at each new slice and record the source/policy SHAs actually read; an updated file is not an acknowledgement by an already running agent.
+Decision `2026-12-paid-journal-1` (supersedes `2026-10-auth-1`; owner confirmed 2026-12-01 and authorized this reversal 2026-12-02): PITBOARD is the paid automotive weekly journal, rebuilt from the free daily digest. Commercial rails are authorized and implemented in-repo (`pay.rkt` / `subs.rkt` / `mail.rkt`): Commerce's Alipay Vibe Pay web collection (RSA2 page-pay, notification verification, signed trade query), subscription storage with double opt-in and magic links, and the editorial console. The offer is ¥199/year, single SKU, one-time payment with manual renewal — no auto-debit and no recurring-charge agreement. Preserve source attribution, existing licenses and reader recovery/correction/unsubscribe paths; payment stays fail-closed (an unverifiable callback grants nothing). Read the [portfolio authorization map](https://github.com/turlamai/turlamai.github.io/blob/master/PORTFOLIO.md#authorization-integration-map) at each new slice and record the source/policy SHAs actually read; an updated file is not an acknowledgement by an already running agent.
 
 ## Required policy discovery at each slice
 
@@ -75,7 +75,7 @@ raco pitboard export --data data --out site --domain pitboard.jrtx.site
 
 ## Portfolio placement
 
-This is a free content/community project. Prioritize source attribution, reproducible publishing, corrections and recovery. Do not inherit desktop installer, mobile-host or commercial-entitlement queues. Current family policy owns investment classification.
+PITBOARD is a hosted paid journal in the Publishing group, with an active commercialization workstream (see `2026-12-paid-journal-1` above). Prioritize source attribution, reproducible publishing, corrections and recovery alongside the paid-subscription loop. Do not inherit desktop installer or mobile-host queues. Current family policy owns investment classification.
 
 ## 产品交付与下一步（2026-10-23）
 
