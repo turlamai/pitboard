@@ -55,9 +55,7 @@ subscribers.
 
 Requires Racket 8.14+ (development uses 9.3) and the
 [commerce](https://github.com/turlamai/commerce) package (webhook
-signature verification). The package is published in the
-[Racket package catalog](https://pkgs.racket-lang.org/); install it
-with `raco pkg install pitboard`. To run from source:
+signature verification).
 
 ```sh
 git clone https://github.com/turlamai/pitboard.git && cd pitboard

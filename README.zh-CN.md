@@ -33,7 +33,7 @@ AI 流水线做粗活，主编做把关：筛选、写作、汇编由 AI 完成�
 
 ## 快速开始（自托管）
 
-需要 Racket 8.14+（本机开发用 9.3）与 [commerce 包](https://github.com/turlamai/commerce)（webhook 验签）。包已发布到 [Racket 包目录](https://pkgs.racket-lang.org/)，可用 `raco pkg install pitboard` 安装；从源码运行：
+需要 Racket 8.14+（本机开发用 9.3）与 [commerce 包](https://github.com/turlamai/commerce)（webhook 验签）。
 
 ```sh
 git clone https://github.com/turlamai/pitboard.git && cd pitboard
