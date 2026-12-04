@@ -111,7 +111,7 @@
   (check-true (string-contains? (bytes->string/utf-8 (response-body r))
                                 "筛选，而不是罗列"))
   (check-true (string-contains? (bytes->string/utf-8 (response-body r))
-                                "每周一早，把汽车行业一周的事")))
+                                "每周六，读懂汽车软件行业这一周的重要变化。")))
 
 (test-case "journal archive: empty state"
   (define r (get (string-append base "/journal")))
@@ -172,6 +172,11 @@
   (define r (get (string-append base "/subscribe")))
   (check-true (string-contains? (bytes->string/utf-8 (response-body r)) "筛选，而不是罗列"))
   (check-true (string-contains? (bytes->string/utf-8 (response-body r)) "常见问题"))
+  (define body (bytes->string/utf-8 (response-body r)))
+  (check-true (string-contains? body "¥199/年"))
+  (check-true (string-contains? body "手动续订，不自动扣费"))
+  (check-true (string-contains? body "支付渠道尚未配置"))
+  (check-false (string-contains? body "name=\"email\""))
   ;; the published issue 42 shows up as the latest-issue preview
   (check-true (string-contains? (bytes->string/utf-8 (response-body r)) "第 42 期")))
 
