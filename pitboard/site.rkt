@@ -314,7 +314,7 @@
     "<dt>什么时候出刊？</dt><dd>每周六早 8 点。节假日顺延至下一个周六；连续两期未出刊会邮件公告并顺延订阅期。</dd>"
     "<dt>内容在哪看？</dt><dd>订阅后在网页阅读全文——不做 App，也不做 PDF，好的排版在网页上就够了；"
     "每周六的出刊通知邮件带你直达本期。未订阅访客可阅读公开卷首、头条全文和目录。</dd>"
-    "<dt>怎么退订？中途退订退钱吗？</dt><dd>每期邮件末尾有一键退订链接，点击即生效，不再发送；订阅未满 30 天可申请全额退款。</dd>"
+    "<dt>怎么退订？中途退订退钱吗？</dt><dd>每期邮件末尾有一键退订链接。退订会立即停止出刊通知并关闭订阅阅读权限；本服务不自动续费，仅不想续费无需提前退订。订阅未满 30 天可申请全额退款。</dd>"
     "<dt>内容怎么来的，可信吗？</dt><dd>信源覆盖官方发布、行业媒体与论文预印本，全部条目附原文链接；"
     "由 AI 流水线筛选汇编，主编逐期复核。发现错误当期更正，并在下一期「更正声明」刊登。</dd>"
     "</dl></section>"
@@ -557,6 +557,7 @@
               (string-append "<a class=\"btn-primary\" href=\"/journal/" (~a (or latest-n ""))
                              "\">阅读最新一期</a> ")
               (string-append "<a class=\"btn-primary\" href=\"/subscribe\">续订</a> "))
+          "<p class=\"note\">退订会立即停止出刊通知并关闭订阅阅读权限；不自动续费，无需为停止续费提前退订。</p>"
           "<a class=\"btn-primary\" style=\"background:var(--accent-bg);color:var(--accent)\" "
           "href=\"/unsubscribe/" (esc (hash-ref rec 'unsub_token "missing")) "\" target=\"_self\">一键退订</a>"
           "</div>"
@@ -573,7 +574,7 @@
                        (string-append
                         "<div class=\"subscribe-card\"><h3>已退订</h3>"
                         "<p class=\"note\">" (esc email)
-                        " 不再收到出刊通知。订阅有效期内的网页访问保留至到期。</p></div>"))))
+                        " 不再收到出刊通知，订阅阅读权限已关闭。订阅未满 30 天可申请全额退款。</p></div>"))))
         (resp-status 403 "invalid unsubscribe link"))))
 
 ;; ---- editorial console ------------------------------------------------------
