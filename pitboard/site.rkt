@@ -256,7 +256,7 @@
          "</div>"
          "<p style=\"margin-top:20px;font-size:14px\">"
          "<a href=\"/journal/" (~a (hash-ref latest 'number 0)) "\">阅读本期卷首与头条全文 →</a></p>")
-        "<p class=\"item-meta\">创刊号正在路上——现在订阅，创刊当天你的邮箱会准时响起。</p>"))
+        "<p class=\"item-meta\">创刊号尚未发布。出刊后可先阅读公开卷首与头条。</p>"))
   (page-shell
    "订阅 — PITBOARD 周刊"
    (string-append
@@ -265,7 +265,10 @@
     "<div class=\"masthead-issue\"><span>订阅</span>"
     "<span class=\"tag\">汽车行业的一周</span></div></header>"
     "<section class=\"foreword prose\" style=\"margin-top:48px\">"
-    "<p>每周一早，把汽车行业一周的事——筛好、写好、装订好，送进你的邮箱。</p></section>"
+    "<p>每周六，读懂汽车软件行业这一周的重要变化。</p>"
+    "<p>面向汽车软件工程师：重要变化、原文链接、入选理由与深度头条。先读公开内容，再决定是否订阅。</p>"
+    "<p class=\"note\">年订方案 ¥199/年 · 一次付款 · 手动续订，不自动扣费</p>"
+    "<p><a href=\"#latest-preview\">阅读公开内容</a> · <a href=\"#subscribe-options\">查看年订方案</a></p></section>"
     "<section class=\"section\">"
     "<div class=\"section-head\"><span class=\"section-title\">为什么值得订阅</span><span class=\"section-count\">3 件事</span></div>"
     "<div class=\"value-item\"><h3 class=\"item-title\">筛选，而不是罗列</h3>"
@@ -277,24 +280,32 @@
     "<div class=\"value-item\"><h3 class=\"item-title\">准时，而不是「大概有」</h3>"
     "<p class=\"item-summary\">每周六早 8 点，一封出刊通知准时送进邮箱，点开直达本期全文。"
     "节假日顺延，出刊失败下一期补齐并公告——确定性本身就是产品的一部分。</p></div></section>"
-    "<section class=\"section\">"
+    "<section class=\"section\" id=\"latest-preview\">"
     "<div class=\"section-head\"><span class=\"section-title\">最新一期</span>"
     "<span class=\"section-count\">"
     (if latest (format "第 ~a 期 · ~a" (hash-ref latest 'number 0) (esc (hash-ref latest 'date ""))) "创刊准备中")
     "</span></div>"
     latest-preview
     "</section>"
-    "<section class=\"section\">"
+    "<section class=\"section\" id=\"subscribe-options\">"
     "<div class=\"section-head\"><span class=\"section-title\">订阅价格</span><span class=\"section-count\">单一方案</span></div>"
     "<div class=\"subscribe-card\" style=\"margin-top:8px\"><h3>年订</h3>"
-    "<div class=\"price num\">¥199<span class=\"unit\"> / 年 · 52 期 ≈ ¥3.8 一期</span></div>"
-    "<p class=\"note\">每周六 08:00 出刊通知直达 · 网页全文与往期归档 · 未满 30 天可全额退款</p>"
-    "<form method=\"post\" action=\"/subscribe\" style=\"margin-top:12px\">"
-    "<input type=\"email\" name=\"email\" required placeholder=\"你的邮箱\" "
-    "style=\"width:260px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;"
-    "font-size:15px;background:var(--surface);color:var(--text)\"> "
-    "<button type=\"submit\" class=\"btn-primary\" style=\"border:none;cursor:pointer\">去支付</button>"
-    "</form>"
+    "<div class=\"price num\">¥199<span class=\"unit\"> / 年</span></div>"
+    "<p class=\"note\">一次付款，不自动续费或扣费 · 有效订阅期内阅读全文及往期正文 · 未满 30 天可全额退款</p>"
+    (cond
+      [(not (alipay-configured?))
+       "<p class=\"note\">支付渠道尚未配置，暂不接受付款。可先浏览公开内容。</p>"]
+      [else
+       (string-append
+        (if (eq? (alipay-env) 'production)
+            "<p class=\"note\">付款前请确认订单金额和邮箱；付款后以核验结果为准。</p>"
+            "<p class=\"note\">测试支付环境，仅用于验收，不是正式购买入口。</p>")
+        "<form method=\"post\" action=\"/subscribe\" style=\"margin-top:12px\">"
+        "<input type=\"email\" name=\"email\" required aria-label=\"订阅邮箱\" autocomplete=\"email\" placeholder=\"你的邮箱\" "
+        "style=\"width:260px;max-width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border);border-radius:8px;"
+        "font-size:15px;background:var(--surface);color:var(--text)\"> "
+        "<button type=\"submit\" class=\"btn-primary\" style=\"border:none;cursor:pointer\">去支付</button>"
+        "</form>")])
     "<div class=\"subscribe-flow\"><span class=\"step\">① 填邮箱</span>"
     "<span class=\"step\">② 支付</span><span class=\"step\">③ 邮件确认</span></div></div></section>"
     "<section class=\"section\">"
@@ -302,8 +313,8 @@
     "<dl class=\"faq\">"
     "<dt>什么时候出刊？</dt><dd>每周六早 8 点。节假日顺延至下一个周六；连续两期未出刊会邮件公告并顺延订阅期。</dd>"
     "<dt>内容在哪看？</dt><dd>订阅后在网页阅读全文——不做 App，也不做 PDF，好的排版在网页上就够了；"
-    "每周六的出刊通知邮件带你直达本期。未订阅的访客只能看到当期的卷首按语与本周头条全文。</dd>"
-    "<dt>怎么退订？中途退订退钱吗？</dt><dd>每期邮件末尾有一键退订链接，点击即生效，不再发送；订阅未满 30 天可申请全额退款。</dd>"
+    "每周六的出刊通知邮件带你直达本期。未订阅访客可阅读公开卷首、头条全文和目录。</dd>"
+    "<dt>怎么退订？中途退订退钱吗？</dt><dd>每期邮件末尾有一键退订链接。退订会立即停止出刊通知并关闭订阅阅读权限；本服务不自动续费，仅不想续费无需提前退订。订阅未满 30 天可申请全额退款。</dd>"
     "<dt>内容怎么来的，可信吗？</dt><dd>信源覆盖官方发布、行业媒体与论文预印本，全部条目附原文链接；"
     "由 AI 流水线筛选汇编，主编逐期复核。发现错误当期更正，并在下一期「更正声明」刊登。</dd>"
     "</dl></section>"
@@ -546,6 +557,7 @@
               (string-append "<a class=\"btn-primary\" href=\"/journal/" (~a (or latest-n ""))
                              "\">阅读最新一期</a> ")
               (string-append "<a class=\"btn-primary\" href=\"/subscribe\">续订</a> "))
+          "<p class=\"note\">退订会立即停止出刊通知并关闭订阅阅读权限；不自动续费，无需为停止续费提前退订。</p>"
           "<a class=\"btn-primary\" style=\"background:var(--accent-bg);color:var(--accent)\" "
           "href=\"/unsubscribe/" (esc (hash-ref rec 'unsub_token "missing")) "\" target=\"_self\">一键退订</a>"
           "</div>"
@@ -562,7 +574,7 @@
                        (string-append
                         "<div class=\"subscribe-card\"><h3>已退订</h3>"
                         "<p class=\"note\">" (esc email)
-                        " 不再收到出刊通知。订阅有效期内的网页访问保留至到期。</p></div>"))))
+                        " 不再收到出刊通知，订阅阅读权限已关闭。订阅未满 30 天可申请全额退款。</p></div>"))))
         (resp-status 403 "invalid unsubscribe link"))))
 
 ;; ---- editorial console ------------------------------------------------------
